@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Mobile landing page for Neon Drift Collective tour dates and discography."
+    />
+    <title>Neon Drift Collective</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="site-frame" aria-label="Neon Drift Collective mobile site">
+      <section class="hero" aria-labelledby="site-title">
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
+          <span class="sr-only">Open menu</span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="site-menu" id="site-menu" aria-label="Primary navigation">
+          <a href="#tour">Tour</a>
+          <a href="#discography">Discography</a>
+          <a href="#subscribe">Subscribe</a>
+        </nav>
+
+        <div class="hero-glow hero-glow-one"></div>
+        <div class="hero-glow hero-glow-two"></div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="drummer drummer-left">
+            <span class="head"></span>
+            <span class="body"></span>
+            <span class="arm arm-left"></span>
+            <span class="arm arm-right"></span>
+          </div>
+          <div class="kit">
+            <span class="cymbal cymbal-left"></span>
+            <span class="cymbal cymbal-right"></span>
+            <span class="drum drum-snare"></span>
+            <span class="drum drum-floor"></span>
+            <span class="stand stand-left"></span>
+            <span class="stand stand-right"></span>
+          </div>
+        </div>
+
+        <header class="hero-copy">
+          <p class="eyebrow">Neon Drift</p>
+          <h1 id="site-title">Collective</h1>
+        </header>
+
+        <p class="tagline">
+          Exploring the space between<br />
+          rhythm and light
+        </p>
+      </section>
+
+      <section class="tour-card" id="tour" aria-labelledby="tour-title">
+        <h2 id="tour-title">Parallel Horizons Tour 2026</h2>
+        <ol class="tour-list">
+          <li>
+            <time datetime="2026-06-20">Jun 20</time>
+            <div>
+              <strong>The Nova Hall</strong>
+              <span>Denver, CO</span>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-06-21">Jun 21</time>
+            <div>
+              <strong>Orbit Theater</strong>
+              <span>Boulder, CO</span>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-06-27">Jun 27</time>
+            <div>
+              <strong>Electric Harbor</strong>
+              <span>Chicago, IL</span>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-07-03">Jul 3</time>
+            <div>
+              <strong>The Signal Room</strong>
+              <span>Nashville, TN</span>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-07-10">Jul 10</time>
+            <div>
+              <strong>Neon Factory</strong>
+              <span>Atlanta, GA</span>
+            </div>
+          </li>
+        </ol>
+        <a class="more-dates" href="#subscribe">Click for more dates</a>
+      </section>
+
+      <section class="live-moments" aria-label="Live performance collage">
+        <div class="stage-collage" aria-hidden="true">
+          <span class="photo photo-one"></span>
+          <span class="photo photo-two"></span>
+          <span class="photo photo-three"></span>
+          <span class="photo photo-four"></span>
+          <span class="photo photo-five"></span>
+        </div>
+      </section>
+
+      <section class="discography" id="discography" aria-labelledby="discography-title">
+        <h2 id="discography-title">Discography</h2>
+        <article class="album">
+          <span class="album-art campfire" aria-hidden="true"></span>
+          <div>
+            <h3>Digital Campfire</h3>
+            <p>2019</p>
+          </div>
+        </article>
+        <article class="album">
+          <span class="album-art lunar" aria-hidden="true"></span>
+          <div>
+            <h3>Lunar Transmission</h3>
+            <p>2021</p>
+          </div>
+        </article>
+        <article class="album">
+          <span class="album-art hyperdrive" aria-hidden="true"></span>
+          <div>
+            <h3>Hyperdrive Dreams</h3>
+            <p>2023</p>
+          </div>
+        </article>
+        <article class="album">
+          <span class="album-art horizons" aria-hidden="true"></span>
+          <div>
+            <h3>Parallel Horizons</h3>
+            <p>2025</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="subscribe" id="subscribe" aria-labelledby="subscribe-title">
+        <h2 class="sr-only" id="subscribe-title">Subscribe</h2>
+        <p>Subscribe to stay up to date on all things Drifters</p>
+        <form class="signup-form">
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="email address" required />
+          <button type="submit" aria-label="Submit email">
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </form>
+        <p class="form-message" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
