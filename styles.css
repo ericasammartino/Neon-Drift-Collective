@@ -202,6 +202,7 @@ input {
 
 .image-slot {
   position: relative;
+  display: block;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background:
@@ -210,30 +211,6 @@ input {
   box-shadow:
     inset 0 0 26px rgba(64, 224, 240, 0.06),
     0 16px 28px rgba(0, 0, 0, 0.34);
-}
-
-.image-slot::before,
-.image-slot::after {
-  position: absolute;
-  content: "";
-  pointer-events: none;
-}
-
-.image-slot::before {
-  inset: 12px;
-  border: 1px dashed rgba(255, 255, 255, 0.2);
-}
-
-.image-slot::after {
-  inset: auto 18px 18px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(64, 224, 240, 0.5), transparent);
-}
-
-.image-slot img {
-  display: block;
-  width: 100%;
-  height: 100%;
   object-fit: cover;
 }
 
