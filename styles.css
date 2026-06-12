@@ -1,0 +1,488 @@
+:root {
+  --bg: #05050b;
+  --panel: rgba(11, 15, 28, 0.9);
+  --panel-strong: rgba(16, 22, 42, 0.96);
+  --ink: #fff7ff;
+  --muted: #c9b8df;
+  --teal: #40e0f0;
+  --pink: #ff67d8;
+  --purple: #5e249d;
+  --line: rgba(64, 224, 240, 0.54);
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(94, 36, 157, 0.4), transparent 24rem),
+    #010106;
+  color: var(--ink);
+  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.site-shell {
+  width: min(100%, 430px);
+  min-height: 100vh;
+  margin: 0 auto;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(10, 6, 26, 0.28), rgba(5, 5, 11, 0.98) 46%),
+    var(--bg);
+  box-shadow: 0 0 42px rgba(0, 0, 0, 0.66);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero {
+  position: relative;
+  min-height: 520px;
+  padding: 72px 20px 24px;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 24% 44%, rgba(255, 103, 216, 0.28), transparent 7rem),
+    radial-gradient(circle at 78% 20%, rgba(64, 224, 240, 0.25), transparent 7rem),
+    linear-gradient(145deg, #140b30 0%, #3c175f 44%, #080711 100%);
+}
+
+.hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background:
+    linear-gradient(105deg, transparent 4%, rgba(64, 224, 240, 0.12) 44%, transparent 46%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 28px);
+  mix-blend-mode: screen;
+}
+
+.hero::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 96px;
+  content: "";
+  background: linear-gradient(180deg, transparent, var(--bg));
+}
+
+.menu-button {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 6;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(5, 5, 11, 0.34);
+  cursor: pointer;
+  gap: 5px;
+  place-content: center;
+}
+
+.menu-button span:not(.sr-only) {
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 8px rgba(64, 224, 240, 0.56);
+}
+
+.site-menu {
+  position: absolute;
+  top: 68px;
+  right: 18px;
+  z-index: 5;
+  display: grid;
+  min-width: 154px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(4, 6, 15, 0.92);
+  box-shadow: 0 20px 36px rgba(0, 0, 0, 0.42);
+  gap: 11px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.site-menu.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.site-menu a {
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 300px;
+}
+
+.eyebrow,
+.section-kicker {
+  margin: 0 0 8px;
+  color: var(--teal);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero h1,
+.section-heading h2,
+.tour-card h2,
+.subscribe h2 {
+  margin: 0;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 260px;
+  color: rgba(221, 180, 255, 0.82);
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px rgba(228, 199, 255, 0.82);
+  font-size: clamp(3.2rem, 17vw, 4.8rem);
+  text-shadow:
+    0 0 12px rgba(64, 224, 240, 0.44),
+    0 0 26px rgba(255, 103, 216, 0.36);
+}
+
+.hero-copy p:last-child {
+  max-width: 240px;
+  margin: 20px 0 0;
+  color: rgba(255, 247, 255, 0.84);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.image-slot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent 36%),
+    rgba(255, 255, 255, 0.04);
+  box-shadow:
+    inset 0 0 26px rgba(64, 224, 240, 0.06),
+    0 16px 28px rgba(0, 0, 0, 0.34);
+  object-fit: cover;
+}
+
+.hero-image {
+  position: absolute;
+  right: 22px;
+  bottom: 30px;
+  z-index: 1;
+  width: min(78vw, 330px);
+  height: 260px;
+  border-radius: 46% 46% 18px 18px;
+  background:
+    radial-gradient(circle at 24% 22%, rgba(255, 238, 119, 0.28), transparent 4.2rem),
+    radial-gradient(circle at 70% 56%, rgba(255, 103, 216, 0.32), transparent 5.5rem),
+    rgba(8, 9, 22, 0.44);
+}
+
+.tour-card,
+.live-moments,
+.discography,
+.subscribe {
+  position: relative;
+  z-index: 2;
+  padding: 30px 22px;
+}
+
+.tour-card {
+  width: calc(100% - 32px);
+  margin: -16px auto 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--panel-strong), var(--panel));
+  box-shadow:
+    inset 0 0 28px rgba(64, 224, 240, 0.05),
+    0 0 20px rgba(64, 224, 240, 0.12);
+}
+
+.tour-card h2,
+.section-heading h2,
+.subscribe h2 {
+  color: rgba(245, 235, 255, 0.88);
+  font-size: clamp(1.5rem, 8vw, 2.1rem);
+}
+
+.tour-list {
+  display: grid;
+  padding: 0;
+  margin: 26px 0 22px;
+  list-style: none;
+  gap: 16px;
+}
+
+.tour-list li {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.tour-list time,
+.tour-list strong,
+.tour-list span,
+.button-link,
+.album h3,
+.album p,
+.subscribe p,
+.signup-form {
+  font-family: "Courier New", Courier, monospace;
+}
+
+.tour-list time {
+  color: var(--teal);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.tour-list strong,
+.tour-list span {
+  display: block;
+}
+
+.tour-list strong {
+  color: #fff;
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+.tour-list span {
+  margin-top: 4px;
+  color: rgba(255, 247, 255, 0.68);
+  font-size: 0.72rem;
+}
+
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid rgba(64, 224, 240, 0.72);
+  border-radius: 999px;
+  color: #f8f1ff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+}
+
+.button-link:focus-visible,
+.button-link:hover {
+  background: rgba(64, 224, 240, 0.12);
+  box-shadow: 0 0 16px rgba(64, 224, 240, 0.26);
+}
+
+.section-heading {
+  margin-bottom: 18px;
+}
+
+.moment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.moment-card {
+  min-height: 132px;
+  border-radius: 18px;
+}
+
+.moment-card-large {
+  min-height: 210px;
+  grid-row: span 2;
+}
+
+.moment-card-wide {
+  min-height: 118px;
+  grid-column: 1 / -1;
+}
+
+.discography {
+  padding-top: 18px;
+}
+
+.album {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.album:last-child {
+  border-bottom: 0;
+}
+
+.album-cover {
+  width: 98px;
+  aspect-ratio: 1;
+  border-radius: 16px;
+}
+
+.album h3,
+.album p {
+  margin: 0;
+}
+
+.album h3 {
+  color: #fff;
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+
+.album p {
+  margin-top: 6px;
+  color: rgba(245, 235, 255, 0.72);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.subscribe {
+  padding-bottom: 42px;
+}
+
+.subscribe > p:not(.section-kicker):not(.form-message) {
+  margin: 16px 0;
+  color: rgba(255, 247, 255, 0.82);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.signup-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  min-height: 48px;
+  overflow: hidden;
+  border: 1px solid rgba(248, 239, 255, 0.56);
+  border-radius: 12px;
+  background: #fbf7ff;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.14);
+}
+
+.signup-form input {
+  min-width: 0;
+  padding: 0 14px;
+  border: 0;
+  outline: 0;
+  color: #191527;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.signup-form input::placeholder {
+  color: rgba(15, 12, 27, 0.7);
+}
+
+.signup-form button {
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: #171326;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.signup-form:focus-within {
+  box-shadow:
+    0 0 0 2px rgba(64, 224, 240, 0.24),
+    0 0 18px rgba(64, 224, 240, 0.22);
+}
+
+.form-message {
+  min-height: 1rem;
+  margin: 10px 0 0;
+  color: #9df4ff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+@media (min-width: 431px) {
+  body {
+    padding: 20px 0;
+  }
+
+  .site-shell {
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 350px) {
+  .hero {
+    min-height: 490px;
+  }
+
+  .hero-image {
+    width: calc(100% - 34px);
+    height: 235px;
+  }
+
+  .tour-list li {
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .album {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+
+  .album-cover {
+    width: 84px;
+  }
+}

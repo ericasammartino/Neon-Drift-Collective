@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Mobile landing page for Neon Drift Collective tour dates, live moments, and discography."
+    />
+    <title>Neon Drift Collective</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="site-shell" aria-label="Neon Drift Collective mobile landing page">
+      <section class="hero" aria-labelledby="site-title">
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
+          <span class="sr-only">Open menu</span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-menu" id="site-menu" aria-label="Primary navigation">
+          <a href="#tour">Tour</a>
+          <a href="#moments">Moments</a>
+          <a href="#discography">Discography</a>
+          <a href="#subscribe">Subscribe</a>
+        </nav>
+
+        <header class="hero-copy">
+          <p class="eyebrow">Neon Drift</p>
+          <h1 id="site-title">Collective</h1>
+          <p>Exploring the space between rhythm and light.</p>
+        </header>
+
+        <img class="image-slot hero-image" alt="" />
+      </section>
+
+      <section class="tour-card" id="tour" aria-labelledby="tour-title">
+        <p class="section-kicker">On the road</p>
+        <h2 id="tour-title">Parallel Horizons Tour 2026</h2>
+        <ol class="tour-list">
+          <li>
+            <time datetime="2026-06-20">Jun 20</time>
+            <div>
+              <strong>The Nova Hall</strong>
+              <span>Denver, CO</span>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-06-21">Jun 21</time>
+            <div>
+              <strong>Orbit Theater</strong>
+              <span>Boulder, CO</span>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-06-27">Jun 27</time>
+            <div>
+              <strong>Electric Harbor</strong>
+              <span>Chicago, IL</span>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-07-03">Jul 3</time>
+            <div>
+              <strong>The Signal Room</strong>
+              <span>Nashville, TN</span>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-07-10">Jul 10</time>
+            <div>
+              <strong>Neon Factory</strong>
+              <span>Atlanta, GA</span>
+            </div>
+          </li>
+        </ol>
+        <a class="button-link" href="#subscribe">Click for more dates</a>
+      </section>
+
+      <section class="live-moments" id="moments" aria-labelledby="moments-title">
+        <div class="section-heading">
+          <p class="section-kicker">Live moments</p>
+          <h2 id="moments-title">From the stage</h2>
+        </div>
+
+        <div class="moment-grid">
+          <img class="image-slot moment-card moment-card-large" alt="" />
+          <img class="image-slot moment-card" alt="" />
+          <img class="image-slot moment-card" alt="" />
+          <img class="image-slot moment-card moment-card-wide" alt="" />
+        </div>
+      </section>
+
+      <section class="discography" id="discography" aria-labelledby="discography-title">
+        <div class="section-heading">
+          <p class="section-kicker">Archive</p>
+          <h2 id="discography-title">Discography</h2>
+        </div>
+
+        <article class="album">
+          <img class="image-slot album-cover" alt="" />
+          <div>
+            <h3>Digital Campfire</h3>
+            <p>2019</p>
+          </div>
+        </article>
+        <article class="album">
+          <img class="image-slot album-cover" alt="" />
+          <div>
+            <h3>Lunar Transmission</h3>
+            <p>2021</p>
+          </div>
+        </article>
+        <article class="album">
+          <img class="image-slot album-cover" alt="" />
+          <div>
+            <h3>Hyperdrive Dreams</h3>
+            <p>2023</p>
+          </div>
+        </article>
+        <article class="album">
+          <img class="image-slot album-cover" alt="" />
+          <div>
+            <h3>Parallel Horizons</h3>
+            <p>2025</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="subscribe" id="subscribe" aria-labelledby="subscribe-title">
+        <p class="section-kicker">Stay tuned</p>
+        <h2 id="subscribe-title">Join the Drifters list</h2>
+        <p>Subscribe to stay up to date on all things Drifters.</p>
+        <form class="signup-form">
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="email address" required />
+          <button type="submit">Submit</button>
+        </form>
+        <p class="form-message" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
